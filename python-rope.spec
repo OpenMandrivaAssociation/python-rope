@@ -10,40 +10,21 @@ Group:          Development/Python
 Url:            https://rope.sourceforge.net/
 BuildArch:      noarch
 
-BuildRequires:  pkgconfig(python2)
-BuildRequires:  pkgconfig(python)
+BuildRequires:	pkgconfig(python)
+BuildRequires:	python-setuptools
 
 %description
 Rope is a Python refactoring library. You can use rope as a library in other
 IDEs.
 
-%package -n python2-%{module}
-Summary:        Python refactoring library
-%{?python_provide:%python_provide python2-%{module}}
-
-%description -n python2-%{module}
-Rope is a Python refactoring library. You can use rope as a library in other
-IDEs.
-
 %prep
 %autosetup -p1 -n rope-1.14.0
-cp -a . %{py3dir}
 
 %build
-pushd %{py3dir}
-%py3_build
-popd
-%py2_build
+python setup.py build
 
 %install
-pushd %{py3dir}
-%py3_install
-popd
-%py2_install 
-
-%files -n python2-%{module}
-%doc COPYING README.rst docs/*
-%{python2_sitelib}/rope*
+python setup.py install --root=%{buildroot}
 
 %files
 %doc COPYING README.rst docs/*
